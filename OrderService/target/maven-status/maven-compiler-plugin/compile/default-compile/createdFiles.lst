@@ -1,0 +1,11 @@
+com\quickbite\order\PaymentClient$PaymentResponse.class
+com\quickbite\order\OrderController$OrderResult.class
+com\quickbite\order\OrderController$Order.class
+com\quickbite\order\OrderController$OrderItem.class
+com\quickbite\order\PaymentClient$Payment.class
+com\quickbite\order\OrderController$StatusUpdate.class
+com\quickbite\order\OrderController.class
+com\quickbite\order\PaymentClient.class
+com\quickbite\order\OrderController$OrderRequest.class
+com\quickbite\order\PaymentClient$PaymentRequest.class
+com\quickbite\order\OrderServiceApplication.class

@@ -1,0 +1,5 @@
+com\quickbite\auth\AuthController$Login.class
+com\quickbite\auth\AuthController.class
+com\quickbite\auth\AuthServiceApplication.class
+com\quickbite\auth\AuthController$Registration.class
+com\quickbite\auth\AuthController$User.class

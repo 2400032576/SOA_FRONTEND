@@ -1,0 +1,72 @@
+services:
+  service-registry:
+    build:
+      context: .
+      args:
+        MODULE: ServiceRegistry
+    ports:
+      - "9161:8761"
+
+  auth-service:
+    build:
+      context: .
+      args:
+        MODULE: AuthService
+    environment:
+      EUREKA_DEFAULT_ZONE: http://service-registry:8761/eureka/
+    ports:
+      - "9081:8081"
+    depends_on:
+      - service-registry
+
+  restaurant-service:
+    build:
+      context: .
+      args:
+        MODULE: RestaurantService
+    environment:
+      EUREKA_DEFAULT_ZONE: http://service-registry:8761/eureka/
+    ports:
+      - "9082:8082"
+    depends_on:
+      - service-registry
+
+  payment-service:
+    build:
+      context: .
+      args:
+        MODULE: PaymentService
+    environment:
+      EUREKA_DEFAULT_ZONE: http://service-registry:8761/eureka/
+    ports:
+      - "9084:8084"
+    depends_on:
+      - service-registry
+
+  order-service:
+    build:
+      context: .
+      args:
+        MODULE: OrderService
+    environment:
+      EUREKA_DEFAULT_ZONE: http://service-registry:8761/eureka/
+    ports:
+      - "9083:8083"
+    depends_on:
+      - service-registry
+      - payment-service
+
+  api-gateway:
+    build:
+      context: .
+      args:
+        MODULE: ApiGateway
+    ports:
+      - "9080:8080"
+    environment:
+      EUREKA_DEFAULT_ZONE: http://service-registry:8761/eureka/
+    depends_on:
+      - service-registry
+      - auth-service
+      - restaurant-service
+      - order-service
