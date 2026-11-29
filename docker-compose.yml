@@ -5,7 +5,7 @@ services:
       args:
         MODULE: ServiceRegistry
     ports:
-      - "9161:8761"
+      - "19161:8761"
 
   auth-service:
     build:
@@ -15,7 +15,7 @@ services:
     environment:
       EUREKA_DEFAULT_ZONE: http://service-registry:8761/eureka/
     ports:
-      - "9081:8081"
+      - "19081:8081"
     depends_on:
       - service-registry
 
@@ -27,7 +27,7 @@ services:
     environment:
       EUREKA_DEFAULT_ZONE: http://service-registry:8761/eureka/
     ports:
-      - "9082:8082"
+      - "19082:8082"
     depends_on:
       - service-registry
 
@@ -39,7 +39,7 @@ services:
     environment:
       EUREKA_DEFAULT_ZONE: http://service-registry:8761/eureka/
     ports:
-      - "9084:8084"
+      - "19084:8084"
     depends_on:
       - service-registry
 
@@ -51,7 +51,7 @@ services:
     environment:
       EUREKA_DEFAULT_ZONE: http://service-registry:8761/eureka/
     ports:
-      - "9083:8083"
+      - "19083:8083"
     depends_on:
       - service-registry
       - payment-service
@@ -62,7 +62,7 @@ services:
       args:
         MODULE: ApiGateway
     ports:
-      - "9080:8080"
+      - "19080:8080"
     environment:
       EUREKA_DEFAULT_ZONE: http://service-registry:8761/eureka/
     depends_on:
@@ -70,3 +70,12 @@ services:
       - auth-service
       - restaurant-service
       - order-service
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    ports:
+      - "3002:80"
+    depends_on:
+      - api-gateway

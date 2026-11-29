@@ -10,7 +10,7 @@ Install and start Docker Desktop, then run from the workspace root:
 docker compose up --build
 ```
 
-The API Gateway is available at `http://localhost:9080`; Eureka is at `http://localhost:9161`. The individual services are available on host ports 9081 through 9084. The frontend's Vite proxy forwards `/api` requests to this gateway.
+Open the frontend at `http://localhost:3002`. The API Gateway is exposed at `http://localhost:19080`, Eureka at `http://localhost:19161`, and the individual services on host ports 19081 through 19084. Nginx forwards frontend `/api` requests to the gateway inside the Compose network.
 
 ## Run the frontend
 
